@@ -150,6 +150,34 @@ final class RequesterTest {
     }
 
     @Test
+    void shouldKeepQueryParamsOfRequestUri() {
+        expectRequestTo("https://api.example.com/index.php?tenant=merchant-x&team_id=1");
+
+        unit.head("https://api.example.com/index.php?tenant=merchant-x")
+                .queryParam("team_id", "1")
+                .dispatch(series(),
+                        on(SUCCESSFUL).call(pass()))
+                .join();
+    }
+
+    @Test
+    void shouldKeepQueryParamsOfBaseUrl() {
+        final MockSetup setup = new MockSetup("https://api.example.com/index.php?tenant=merchant-x");
+        final MockRestServiceServer server = setup.getServer();
+
+        server.expect(requestTo("https://api.example.com/index.php?tenant=merchant-x&team_id=1"))
+                .andRespond(withSuccess());
+
+        setup.getHttp().head()
+                .queryParam("team_id", "1")
+                .dispatch(series(),
+                        on(SUCCESSFUL).call(pass()))
+                .join();
+
+        server.verify();
+    }
+
+    @Test
     void shouldExpandOnGetWithHeaders() {
         expectRequestTo("https://api.example.com/123");
 

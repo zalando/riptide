@@ -146,15 +146,16 @@ final class DefaultRequestArguments implements RequestArguments {
                 resolvedUri = getUrlResolution().resolve(baseUrl, unresolvedUri);
             }
 
-            final UriComponentsBuilder components = UriComponentsBuilder.newInstance();
+            // the resolved uri may already carry query parameters, e.g. from the base url
+            final UriComponentsBuilder components = UriComponentsBuilder.fromUri(resolvedUri);
+
             // encode query params
             getQueryParams().forEach(throwingBiConsumer((key, values) ->
                     values.forEach(throwingConsumer(value ->
                             components.queryParam(key, encode(value))))));
 
             // build request uri
-            final URI requestUri = components.uri(resolvedUri)
-                    .build(true).normalize().toUri();
+            final URI requestUri = components.build(true).normalize().toUri();
 
             checkArgument(requestUri.isAbsolute(), "Request URI is not absolute");
 
