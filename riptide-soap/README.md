@@ -3,7 +3,7 @@
 [![Pipes](../docs/soap.jpg)](https://pixabay.com/photos/soap-bubble-bubble-frozen-bubble-1975227/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-soap.svg)](http://www.javadoc.io/doc/org.zalando/riptide-soap)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-soap.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-soap)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-soap.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-soap)
 
 *Riptide: SOAP* adds [SOAP](https://en.wikipedia.org/wiki/SOAP) support to Riptide.
 
