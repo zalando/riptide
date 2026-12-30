@@ -16,7 +16,7 @@ var pool = ThreadPoolExecutors.builder()
     .keepAlive(Duration.ofMinutes(1))
     .scaleFirst()
     .boundedQueue(20)
-    .build()
+    .build();
 ```
 
 ## Features
@@ -55,6 +55,7 @@ As a consequence, the following code **won't even compile**:
 ```java
 var pool = ThreadPoolExecutors.builder()
     .elasticSize(10, 20)
+    .keepAlive(Duration.ofMinutes(1))
     .queueFirst()
     .unboundedQueue()
     .build();
@@ -121,7 +122,7 @@ var pool = ThreadPoolExecutors.builder()
 ```java
 var pool = ThreadPoolExecutors.builder()
     .elasticSize(5, 20)
-    .keppAlive(Duration.ofMinutes(1))
+    .keepAlive(Duration.ofMinutes(1))
     .scaleFirst()
     .boundedQueue(20)
     .threadFactory(new CustomizableThreadFactory("my-prefix-"))
@@ -189,7 +190,7 @@ ThreadPoolExecutors.builder()
     .threadFactory(new CustomizableThreadFactory("prefix-"))
     .preStartThreads()
     .handler(new CallerRunsPolicy())
-    .build():
+    .build();
 ```
 
 ## Getting Help
