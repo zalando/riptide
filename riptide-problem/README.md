@@ -3,7 +3,7 @@
 [![Lifebelt](../docs/lifebelt.jpg)](https://pixabay.com/en/lifesaver-life-buoy-safety-rescue-933560/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-problem.svg)](http://www.javadoc.io/doc/org.zalando/riptide-problem)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-problem.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-problem)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-problem.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-problem)
 
 *Riptide: Problem* adds [`application/problem+json`](https://tools.ietf.org/html/rfc7807) support to *Riptide* using 
 [zalando/problem](https://github.com/zalando/problem).

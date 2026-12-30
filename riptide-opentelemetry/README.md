@@ -3,7 +3,7 @@
 [![Spider web](../docs/spider-web.jpg)](https://pixabay.com/photos/cobweb-drip-water-mirroring-blue-3725540/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-micrometer.svg)](http://www.javadoc.io/doc/org.zalando/riptide-micrometer)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-opentelemetry.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-opentelemetry)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-opentelemetry.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-opentelemetry)
 
 *Riptide: OpenTelemetry* adds sophisticated [OpenTelemetry](https://opentelemetry.io/) support to *Riptide*.
 

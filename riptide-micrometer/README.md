@@ -3,7 +3,7 @@
 [![Gauge](../docs/gauge.jpg)](https://pixabay.com/en/pressure-gauge-meter-water-column-2644531/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-micrometer.svg)](http://www.javadoc.io/doc/org.zalando/riptide-micrometer)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-micrometer.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-micrometer)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-micrometer.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-micrometer)
 
 *Riptide: Micrometer* adds metrics support to *Riptide*. It allows to record metrics for all remote requests and responses. 
 

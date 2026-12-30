@@ -3,7 +3,7 @@
 [![Waterfall](../docs/waterfall.jpg)](https://pixabay.com/en/waterfalls-river-stream-water-691917/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-stream.svg)](http://www.javadoc.io/doc/org.zalando/riptide-stream)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-stream.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-stream)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-stream.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-stream)
 
 *Riptide: Stream* allows to read arbitrary infinite JSON streams.
 

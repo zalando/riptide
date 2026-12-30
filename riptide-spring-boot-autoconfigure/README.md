@@ -3,7 +3,7 @@
 [![Leafs](../docs/leafs.jpg)](https://pixabay.com/en/leaf-green-foliage-green-leaves-1001679/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-spring-boot-starter.svg)](http://www.javadoc.io/doc/org.zalando/riptide-spring-boot-starter)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-spring-boot-starter.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-spring-boot-starter)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-spring-boot-starter.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-spring-boot-starter)
 
 *Riptide: Spring Boot Starter* is a library that seamlessly integrates various HTTP client-side tools in the
 easiest and convenient way possible. It solves a recurring problem of bootstrapping and wiring different libraries

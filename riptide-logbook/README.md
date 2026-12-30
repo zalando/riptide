@@ -3,7 +3,7 @@
 [![Logbook](https://github.com/zalando/logbook/raw/master/docs/logbook.jpg)](https://github.com/zalando/logbook#credits-and-references)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-logbook.svg)](http://www.javadoc.io/doc/org.zalando/riptide-logbook)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-logbook.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-logbook)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-logbook.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-logbook)
 
 *Riptide: Logbook* adds [Logbook](https://github.com/zalando/logbook) support to Riptide.
 
