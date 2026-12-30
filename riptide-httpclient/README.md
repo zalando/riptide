@@ -3,7 +3,7 @@
 [![Feather](../docs/feather.jpg)](https://pixabay.com/en/plumage-feather-bird-pink-violet-176723/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-httpclient.svg)](http://www.javadoc.io/doc/org.zalando/riptide-httpclient)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-httpclient.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-httpclient)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-httpclient.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-httpclient)
 
 *Riptide: HTTP Client* offers an alternative integration of Spring's RestTemplate (or `ClientHttpRequestFactory`) and Apache's HTTP Client.
 
