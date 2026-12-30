@@ -3,7 +3,7 @@
 [![Zipper](../docs/zipper.jpg)](https://pixabay.com/photos/zipper-metal-gold-color-brass-201684/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-compression.svg)](http://www.javadoc.io/doc/org.zalando/riptide-compression)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-compression.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-compression)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-compression.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-compression)
 
 *Riptide: Compression* adds support to compress request bodies.
 
