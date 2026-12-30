@@ -53,7 +53,7 @@ try {
         .join();
 } catch (CompletionException e) {
     assert e.getCause() instanceof ProblemResponseException; // TODO handle
-    ProblemDetail problem = e.getCause().getProblem();
+    ProblemDetail problem = ((ProblemResponseException) e.getCause()).getProblem();
 }
 ```
 
