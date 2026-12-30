@@ -3,7 +3,7 @@
 [![Rope](../docs/rope.jpg)](https://pixabay.com/photos/rain-water-drip-drop-of-water-wire-57202/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-concurrent.svg)](http://www.javadoc.io/doc/org.zalando/riptide-concurrent)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-concurrent.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-concurrent)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-concurrent.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-concurrent)
 
 *Riptide: Concurrent* offers a wizard-like API to safely and comprehensively construct a `java.util.concurrent.ThreadPoolExecutor`.
 In addition, it also comes with a *scale-first* policy, a non-standard, but highly desirable thread pool behavior of scaling up threads, before starting to queue tasks.
