@@ -3,7 +3,7 @@
 [![Droplets on fence](../docs/droplets.jpg)](https://pixabay.com/photos/droplets-drops-rain-geometric-217034/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-auth.svg)](http://www.javadoc.io/doc/org.zalando/riptide-auth)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-auth.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-auth)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-auth.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-auth)
 
 *Riptide: Auth* adds authentication and authorization support to *Riptide*.
 
