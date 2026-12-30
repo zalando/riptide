@@ -3,7 +3,7 @@
 [![Glass of Water](../docs/boat.jpg)](https://pixabay.com/photos/boat-distress-sea-wave-forward-2624054/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-chaos.svg)](http://www.javadoc.io/doc/org.zalando/riptide-chaos)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-chaos.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-chaos)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-chaos.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-chaos)
 
 *Riptide: Chaos* adds [Chaos](https://en.wikipedia.org/wiki/Chaos_engineering) and [Fault/Failure Injection](https://en.wikipedia.org/wiki/Fault_injection) to Riptide.
 
