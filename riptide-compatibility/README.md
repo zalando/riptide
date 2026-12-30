@@ -3,7 +3,7 @@
 [![Toy Car](../docs/toy-car.jpg)](https://pixabay.com/photos/miniature-car-model-toy-automobile-1802333/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-compatibility.svg)](http://www.javadoc.io/doc/org.zalando/riptide-compatibility)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-compatibility.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-compatibility)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-compatibility.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-compatibility)
 
 *Riptide: Compatibility* adds a Spring Web Client compatibility layer on top of Riptide.
 
