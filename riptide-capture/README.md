@@ -3,7 +3,7 @@
 [![Glass of Water](../docs/glass.jpg)](https://pixabay.com/en/glass-water-ice-cubes-drink-cold-1206584/)
 
 [![Javadoc](https://www.javadoc.io/badge/org.zalando/riptide-capture.svg)](http://www.javadoc.io/doc/org.zalando/riptide-capture)
-[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-capture.svg)](https://maven-badges.herokuapp.com/maven-central/org.zalando/riptide-capture)
+[![Maven Central](https://img.shields.io/maven-central/v/org.zalando/riptide-capture.svg)](https://central.sonatype.com/artifact/org.zalando/riptide-capture)
 
 *Riptide: Capture* adds the possibility to produce meaningful return values with *Riptide*.
 
