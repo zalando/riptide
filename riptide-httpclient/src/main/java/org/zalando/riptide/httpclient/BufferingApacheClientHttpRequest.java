@@ -2,7 +2,8 @@ package org.zalando.riptide.httpclient;
 
 import lombok.AllArgsConstructor;
 import org.apache.hc.client5.http.classic.HttpClient;
-import org.apache.hc.client5.http.classic.methods.HttpUriRequest;
+import org.apache.hc.client5.http.classic.methods.HttpUriRequestBase;
+import org.apache.hc.core5.concurrent.Cancellable;
 import org.apache.hc.core5.http.ContentType;
 import org.apache.hc.core5.http.HttpResponse;
 import org.apache.hc.core5.http.io.entity.ByteArrayEntity;
@@ -23,13 +24,13 @@ import java.util.Map;
 import java.util.Optional;
 
 @AllArgsConstructor
-final class BufferingApacheClientHttpRequest implements ClientHttpRequest {
+final class BufferingApacheClientHttpRequest implements ClientHttpRequest, Cancellable {
 
     private final HttpHeaders headers = new HttpHeaders();
     private final ByteArrayOutputStream output = new ByteArrayOutputStream(1024);
 
     private final HttpClient client;
-    private final HttpUriRequest request;
+    private final HttpUriRequestBase request;
 
     @Override
     @Nonnull
@@ -73,6 +74,11 @@ final class BufferingApacheClientHttpRequest implements ClientHttpRequest {
 
         final HttpResponse response = client.executeOpen(null, request, null);
         return new ApacheClientHttpResponse(response);
+    }
+
+    @Override
+    public boolean cancel() {
+        return request.cancel();
     }
 
     @Nullable

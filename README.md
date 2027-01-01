@@ -373,6 +373,15 @@ Plugins are executed in phases:
 
 Please consult the [Plugin documentation](riptide-core/src/main/java/org/zalando/riptide/Plugin.java) for details.
 
+### Cancelability
+
+Cancelling the `CompletableFuture` returned by `Http` propagates cancellation through the execution pipeline, even when outer plugins such as `OriginalStackTracePlugin`, `OpenTelemetryPlugin`, or `FailsafePlugin` are configured:
+
+- `future.cancel(false)` prevents queued tasks from starting, skips response routing if cancellation happens before dispatch, cancels pending `FailsafePlugin` retries, and aborts in-flight requests at the transport layer when supported (for example, `ApacheClientHttpRequestFactory` from `riptide-httpclient` aborts the underlying Apache HTTP request via `ClientHttpRequestCanceller`).
+- `future.cancel(true)` additionally interrupts the worker thread running the request or route.
+
+`FailsafePlugin` timeouts also trigger transport-level request abort automatically and only interrupt the worker thread when `Timeout.builder(...).withInterrupt()` is configured.
+
 ### Testing
 
 Riptide is built on the same foundation as Spring's `RestTemplate`. That allows us, with a small

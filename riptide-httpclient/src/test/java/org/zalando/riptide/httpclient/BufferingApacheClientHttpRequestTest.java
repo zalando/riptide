@@ -2,7 +2,7 @@ package org.zalando.riptide.httpclient;
 
 import org.apache.hc.client5.http.classic.HttpClient;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
-import org.apache.hc.client5.http.classic.methods.HttpUriRequest;
+import org.apache.hc.client5.http.classic.methods.HttpUriRequestBase;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.client.ClientHttpRequest;
 
@@ -16,7 +16,7 @@ class BufferingApacheClientHttpRequestTest {
 
     @Test
     void shouldThrowIllegalArgumentException() throws URISyntaxException {
-        final HttpUriRequest httpUriRequest = mock(HttpUriRequest.class);
+        final HttpUriRequestBase httpUriRequest = mock(HttpUriRequestBase.class);
         when(httpUriRequest.getUri()).thenThrow(URISyntaxException.class);
 
         final BufferingApacheClientHttpRequest request = new BufferingApacheClientHttpRequest(null, httpUriRequest);

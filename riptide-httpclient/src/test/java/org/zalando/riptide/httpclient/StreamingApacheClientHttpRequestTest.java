@@ -2,7 +2,7 @@ package org.zalando.riptide.httpclient;
 
 import org.apache.hc.client5.http.classic.HttpClient;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
-import org.apache.hc.client5.http.classic.methods.HttpUriRequest;
+import org.apache.hc.client5.http.classic.methods.HttpUriRequestBase;
 import org.apache.hc.core5.http.HttpEntity;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.StreamingHttpOutputMessage.Body;
@@ -44,7 +44,7 @@ final class StreamingApacheClientHttpRequestTest {
 
     @Test
     void shouldThrowIllegalArgumentException() throws URISyntaxException {
-        final HttpUriRequest httpUriRequest = mock(HttpUriRequest.class);
+        final HttpUriRequestBase httpUriRequest = mock(HttpUriRequestBase.class);
         when(httpUriRequest.getUri()).thenThrow(URISyntaxException.class);
 
         final StreamingApacheClientHttpRequest request = new StreamingApacheClientHttpRequest(null, httpUriRequest);

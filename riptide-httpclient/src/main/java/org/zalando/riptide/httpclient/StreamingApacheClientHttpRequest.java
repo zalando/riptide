@@ -2,7 +2,8 @@ package org.zalando.riptide.httpclient;
 
 import lombok.AllArgsConstructor;
 import org.apache.hc.client5.http.classic.HttpClient;
-import org.apache.hc.client5.http.classic.methods.HttpUriRequest;
+import org.apache.hc.client5.http.classic.methods.HttpUriRequestBase;
+import org.apache.hc.core5.concurrent.Cancellable;
 import org.apache.hc.core5.function.Supplier;
 import org.apache.hc.core5.http.Header;
 import org.apache.hc.core5.http.HttpEntity;
@@ -28,12 +29,12 @@ import java.util.Set;
 import static org.springframework.http.HttpHeaders.CONTENT_ENCODING;
 
 @AllArgsConstructor
-final class StreamingApacheClientHttpRequest implements ClientHttpRequest, StreamingHttpOutputMessage {
+final class StreamingApacheClientHttpRequest implements ClientHttpRequest, StreamingHttpOutputMessage, Cancellable {
 
     private final HttpHeaders headers = new HttpHeaders();
 
     private final HttpClient client;
-    private final HttpUriRequest request;
+    private final HttpUriRequestBase request;
 
     @Override
     @Nonnull
@@ -82,6 +83,11 @@ final class StreamingApacheClientHttpRequest implements ClientHttpRequest, Strea
         Headers.writeHeaders(headers, request);
         final HttpResponse response = client.executeOpen(null, request, null);
         return new ApacheClientHttpResponse(response);
+    }
+
+    @Override
+    public boolean cancel() {
+        return request.cancel();
     }
 
     @AllArgsConstructor

@@ -37,7 +37,7 @@
         <dependency>
             <groupId>org.zalando</groupId>
             <artifactId>riptide-core</artifactId>
-            <scope>test</scope>
+            <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>org.zalando</groupId>
