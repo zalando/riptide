@@ -1,6 +1,7 @@
 package org.zalando.riptide.failsafe;
 
 import dev.failsafe.Failsafe;
+import dev.failsafe.FailsafeExecutor;
 import dev.failsafe.Policy;
 import dev.failsafe.function.ContextualSupplier;
 import lombok.AllArgsConstructor;
@@ -10,10 +11,12 @@ import org.organicdesign.fp.collections.ImList;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.Plugin;
 import org.zalando.riptide.RequestArguments;
+import org.zalando.riptide.RequestCancellation;
 import org.zalando.riptide.RequestExecution;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -76,23 +79,41 @@ public final class FailsafePlugin implements Plugin {
 
             if (policies.isEmpty()) {
                 return execution.execute(arguments);
-            } else if (executorService != null) {
-              return Failsafe.with(select(arguments))
-                        .with(executorService)
-                        .getStageAsync(decorate(execution, arguments));
-            } else {
-                return Failsafe.with(select(arguments))
-                        .getStageAsync(decorate(execution, arguments));
             }
+
+            final RequestCancellation cancellation = RequestCancellation.of(arguments);
+            final boolean singlePath = policies.stream().noneMatch(BackupRequest.class::isInstance);
+            final FailsafeExecutor<ClientHttpResponse> failsafe = Failsafe.with(policies);
+            final CompletableFuture<ClientHttpResponse> future = (executorService != null
+                    ? failsafe.with(executorService)
+                    : failsafe)
+                    .getStageAsync(decorate(execution, arguments, cancellation, singlePath));
+
+            cancellation.onCancel(() -> future.cancel(cancellation.isInterrupted()));
+
+            return future;
         };
     }
 
     private ContextualSupplier<ClientHttpResponse, CompletionStage<ClientHttpResponse>> decorate(
-            final RequestExecution execution, final RequestArguments arguments) {
+            final RequestExecution execution,
+            final RequestArguments arguments,
+            final RequestCancellation cancellation,
+            final boolean singlePath) {
 
         final TaskDecorator decorator = TaskDecorator.composite(decorators);
-        return decorator.decorate(context -> execution
-                .execute(withAttempts(arguments, context.getAttemptCount())));
+        return decorator.decorate(context -> {
+            final RequestCancellation attempt = cancellation.child();
+            if (singlePath) {
+                context.onCancel(() -> attempt.cancel(false));
+                if (context.isCancelled()) {
+                    attempt.cancel(false);
+                }
+            }
+            return attempt.bind(execution.execute(withAttempts(
+                    arguments.withAttribute(RequestCancellation.ATTRIBUTE, attempt),
+                    context.getAttemptCount())));
+        });
     }
 
     private List<Policy<ClientHttpResponse>> select(final RequestArguments arguments) {

@@ -11,7 +11,7 @@ import org.apache.hc.client5.http.classic.methods.HttpPatch;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
 import org.apache.hc.client5.http.classic.methods.HttpPut;
 import org.apache.hc.client5.http.classic.methods.HttpTrace;
-import org.apache.hc.client5.http.classic.methods.HttpUriRequest;
+import org.apache.hc.client5.http.classic.methods.HttpUriRequestBase;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apiguardian.api.API;
 import org.springframework.beans.factory.DisposableBean;
@@ -43,7 +43,7 @@ public final class ApacheClientHttpRequestFactory implements ClientHttpRequestFa
         STREAMING, BUFFERING
     }
 
-    private final Map<HttpMethod, Function<URI, HttpUriRequest>> methods = ImmutableMap.<HttpMethod, Function<URI, HttpUriRequest>>builder()
+    private final Map<HttpMethod, Function<URI, HttpUriRequestBase>> methods = ImmutableMap.<HttpMethod, Function<URI, HttpUriRequestBase>>builder()
             .put(GET, HttpGet::new)
             .put(HEAD, HttpHead::new)
             .put(POST, HttpPost::new)
@@ -63,7 +63,7 @@ public final class ApacheClientHttpRequestFactory implements ClientHttpRequestFa
 
     @Override
     public ClientHttpRequest createRequest(final URI uri, final HttpMethod method) {
-        final HttpUriRequest request = methods.get(method).apply(uri);
+        final HttpUriRequestBase request = methods.get(method).apply(uri);
 
         if (mode == Mode.STREAMING) {
             return new StreamingApacheClientHttpRequest(client, request);

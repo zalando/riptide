@@ -152,7 +152,12 @@ final class Requester extends AttributeStage {
                                             plugins.aroundNetwork(
                                                     network))));
 
-            return throwingFunction(execution::execute).apply(arguments.withRoute(route));
+            final RequestCancellation cancellation = new RequestCancellation();
+            final RequestArguments requestArguments = arguments
+                    .withRoute(route)
+                    .withAttribute(RequestCancellation.ATTRIBUTE, cancellation);
+
+            return cancellation.bind(throwingFunction(execution::execute).apply(requestArguments));
         }
 
     }
